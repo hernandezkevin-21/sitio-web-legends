@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Legends Store | Proveedor de Herramientas para Barberías en Juigalpa, Chontales</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Proveemos máquinas Wahl, cuchillas, repuestos, ceras y accesorios para barberías en Juigalpa y Chontales. Fotos reales, precio final, envíos rápidos. ¡50+ barberías confían en nosotros!">
+    <meta name="keywords" content="herramientas de barbería Juigalpa, máquinas Wahl Chontales, proveedor de barberías, cuchillas para barbero, repuestos, ceras, accesorios, Legends Store">
+    <meta name="author" content="Legends Store">
+    
+    <!-- Open Graph para compartir -->
+    <meta property="og:title" content="Legends Store | Herramientas para Barberías con Fotos Reales">
+    <meta property="og:description" content="Proveemos a barberías en Juigalpa y Chontales. Máquinas Wahl, cuchillas, repuestos. Precio final sin sorpresas. Pedí por WhatsApp.">
+    <meta property="og:image" content="https://placehold.co/1200x630/0A0A0A/D4AF37?text=Legends+Store">
+    <meta property="og:url" content="https://legendsstore.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .btn, .categoria-titulo, .nav-links {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #8A6D1C;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #D4AF37;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero con 2 columnas */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0A0A0A 0%, #0F0F0F 100%);
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: #D4AF37;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #B0B0B0;
+            margin-bottom: 25px;
+        }
+
+        .ubicacion-badge {
+            display: inline-block;
+            background-color: #1A1A1A;
+            color: #D4AF37;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 20px;
+            border: 1px solid #D4AF37;
+        }
+
+        .social-proof-badge {
+            margin: 25px 0;
+            padding: 12px 0;
+            border-top: 1px solid #8A6D1C;
+            border-bottom: 1px solid #8A6D1C;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #D4AF37;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #D4AF37;
+            color: #0A0A0A;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #F5D76E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Beneficios Grid */
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .beneficio-card {
+            background-color: #1A1A1A;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #8A6D1C;
+            transition: transform 0.3s ease;
+        }
+
+        .beneficio-card:hover {
+            transform: translateY(-5px);
+            border-color: #D4AF37;
+        }
+
+        .beneficio-card i {
+            font-size: 2.5rem;
+            color: #D4AF37;
+            margin-bottom: 15px;
+        }
+
+        .beneficio-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .beneficio-card p {
+            color: #B0B0B0;
+            font-size: 0.9rem;
+        }
+
+        /* Problema */
+        .card-dark {
+            background-color: #1A1A1A;
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 4px solid #D4AF37;
+        }
+
+        .card-dark .cita {
+            font-style: italic;
+            color: #D4AF37;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #D4AF37;
+        }
+
+        /* Soluciones Grid */
+        .soluciones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .solucion-item {
+            text-align: center;
+            padding: 20px;
+            background-color: #1A1A1A;
+            border-radius: 12px;
+            border: 1px solid #8A6D1C;
+        }
+
+        .solucion-item i {
+            font-size: 2rem;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+
+        .solucion-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .solucion-item p {
+            font-size: 0.85rem;
+            color: #B0B0B0;
+        }
+
+        /* Testimonios */
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonio-card {
+            background-color: #1A1A1A;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #8A6D1C;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonio-card:hover {
+            transform: translateY(-3px);
+            border-color: #D4AF37;
+        }
+
+        .testimonio-estrellas {
+            color: #D4AF37;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .testimonio-texto {
+            font-size: 0.95rem;
+            color: #E0E0E0;
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonio-autor {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testimonio-autor i {
+            font-size: 2rem;
+            color: #D4AF37;
+        }
+
+        .testimonio-autor h4 {
+            font-size: 0.95rem;
+            margin-bottom: 3px;
+        }
+
+        .testimonio-autor p {
+            font-size: 0.75rem;
+            color: #B0B0B0;
+        }
+
+        /* Categorías */
+        .categorias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .categoria-card {
+            background-color: #1A1A1A;
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #8A6D1C;
+            transition: all 0.3s ease;
+        }
+
+        .categoria-card:hover {
+            border-color: #D4AF37;
+            transform: translateY(-3px);
+        }
+
+        .categoria-icono {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .categoria-titulo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .categoria-ejemplos {
+            font-size: 0.8rem;
+            color: #B0B0B0;
+            margin-bottom: 20px;
+        }
+
+        .btn-categoria {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #D4AF37;
+            color: #0A0A0A;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-categoria:hover {
+            background-color: #F5D76E;
+            transform: scale(1.05);
+        }
+
+        /* Urgencia Banner */
+        .urgencia-banner {
+            background: linear-gradient(90deg, #D4AF37 0%, #8A6D1C 100%);
+            color: #0A0A0A;
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* FAQ */
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .faq-item {
+            background-color: #1A1A1A;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #8A6D1C;
+        }
+
+        .faq-item h4 {
+            color: #D4AF37;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .faq-item p {
+            color: #B0B0B0;
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128C7E;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A0A0A;
+            text-align: center;
+            padding: 40px 0 30px;
+            border-top: 1px solid #8A6D1C;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            section {
+                padding: 40px 0;
+            }
+            
+            .beneficios-grid, .categorias-grid, .testimonios-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .btn {
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20comprar%20herramientas%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20el%20cat%C3%A1logo%20con%20fotos%20reales%20y%20precios%20finales" 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="ubicacion-badge">
+                    <i class="fas fa-map-marker-alt"></i> Juigalpa, Chontales
+                </div>
+                <h1>Proveemos herramientas reales para <span>tu barbería</span></h1>
+                <p>En Legends Store cada producto tiene su foto real y precio final. Lo que ves es exactamente lo que tus barberos usan. Sin sorpresas, sin mentiras.</p>
+                
+                <div class="social-proof-badge">
+                    <i class="fas fa-check-circle" style="color: #D4AF37;"></i> 
+                    <strong>Confiado por 50+ barberías en Chontales</strong>
+                    <div style="margin-top: 8px;">
+                        <i class="fas fa-star" style="color: #D4AF37;"></i>
+                        <i class="fas fa-star" style="color: #D4AF37;"></i>
+                        <i class="fas fa-star" style="color: #D4AF37;"></i>
+                        <i class="fas fa-star" style="color: #D4AF37;"></i>
+                        <i class="fas fa-star" style="color: #D4AF37;"></i>
+                        <span style="color: #B0B0B0; margin-left: 8px;">4.9/5 - 45 reseñas</span>
+                    </div>
+                </div>
+                
+                <a href="#categorias" class="btn">
+                    <i class="fas fa-cut"></i> Ver catálogo para barberías →
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="imag.png" alt="Herramientas profesionales para barberías - Legends Store">
+                <!-- Reemplazar con imagen real generada -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS (B2B) -->
+    <section>
+        <div class="container">
+            <h2>¿Por qué los dueños de barbería eligen Legends Store?</h2>
+            <div class="beneficios-grid">
+                <div class="beneficio-card">
+                    <i class="fas fa-camera"></i>
+                    <h3>📸 Foto real por producto</h3>
+                    <p>Sabes exactamente qué vendes a tus clientes. Nada de renders engañosos.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>💰 Precio final facturado</h3>
+                    <p>El precio que ves incluye todo. Calcula tu margen sin costos ocultos.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>⚡ Reposición en 2 toques</h3>
+                    <p>Pon tu pedido por WhatsApp. Sin formularios ni cuentas complicadas.</p>
+                </div>
+                <div class="beneficio-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>✂️ Marcas profesionales</h3>
+                    <p>Wahl, Andis, Oster. Productos originales que duran en tu barbería.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMA (específico dueño de barbería) -->
+    <section>
+        <div class="container">
+            <h2>¿Te ha pasado como dueño de barbería?</h2>
+            <div class="card-dark">
+                <div class="cita">
+                    <i class="fas fa-quote-left"></i> "Compré 10 cuchillas por catálogo, llegaron diferentes a la foto. Mis barberos no pudieron trabajar."
+                </div>
+                <div class="cita">
+                    <i class="fas fa-quote-left"></i> "El precio decía C$1000, pero al final con envío e IVA pagué C$1500. Arruinó mi margen de ganancia."
+                </div>
+                <div class="cita">
+                    <i class="fas fa-quote-left"></i> "Pedí una máquina Wahl y me llegó una imitación. Perdí el dinero y la confianza de mi equipo."
+                </div>
+                <p style="margin-top: 25px; font-size: 1.1rem;">
+                    <strong>Como dueño de barbería, no puedes permitirte esto.</strong><br><br>
+                    En <strong>Legends Store</strong> cada herramienta tiene su foto real. El precio que ves es el único precio.<br>
+                    <span style="color: #D4AF37;">Lo que ves = lo que vendes = lo que tus clientes reciben.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUCIÓN -->
+    <section>
+        <div class="container">
+            <h2>Por eso creamos Legends Store</h2>
+            <div class="soluciones-grid">
+                <div class="solucion-item">
+                    <i class="fas fa-camera-retro"></i>
+                    <h4>Fotos reales</h4>
+                    <p>Sin filtro, sin render, sin truco</p>
+                </div>
+                <div class="solucion-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h4>Precio final</h4>
+                    <p>El que ves es el único precio</p>
+                </div>
+                <div class="solucion-item">
+                    <i class="fas fa-receipt"></i>
+                    <h4>Factura inmediata</h4>
+                    <p>Para tu contabilidad sin esperas</p>
+                </div>
+                <div class="solucion-item">
+                    <i class="fas fa-truck"></i>
+                    <h4>Envíos a Chontales</h4>
+                    <p>Llegamos a tu barbería</p>
+                </div>
+                <div class="solucion-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Garantía</h4>
+                    <p>Si no es igual a la foto, te devolvemos la plata</p>
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 1.1rem; margin-top: 20px; color: #D4AF37;">
+                <strong>Herramientas que no te fallan. Precio que no te sorprende. Proveedor que cumple.</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS (dueños de barberías) -->
+    <section>
+        <div class="container">
+            <h2><i class="fas fa-star"></i> Lo que dicen los dueños de barbería</h2>
+            <div class="testimonios-grid">
+                
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonio-texto">
+                        "Compro todas mis máquinas Wahl y repuestos en Legends Store. Las fotos son reales y el precio final me permite calcular mi margen sin sorpresas. Llevo 2 años comprando aquí."
+                    </div>
+                    <div class="testimonio-autor">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Ramón Martínez</h4>
+                            <p>Dueño de "Estilo Real Barbería" - Juigalpa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonio-texto">
+                        "Administro 3 barberías en Juigalpa y solo compro mis insumos en Legends Store. Precios finales, factura rápida y productos originales. Me ahorran dolores de cabeza."
+                    </div>
+                    <div class="testimonio-autor">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Carlos Herrera</h4>
+                            <p>Dueño de "Barbería Los Reyes" - Juigalpa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonio-card">
+                    <div class="testimonio-estrellas">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <div class="testimonio-texto">
+                        "Como barbero independiente, necesito herramientas duraderas y precios claros. Legends Store me ha vendido cuchillas, ceras y máquinas siempre con fotos reales. Recomendado."
+                    </div>
+                    <div class="testimonio-autor">
+                        <i class="fas fa-user-circle"></i>
+                        <div>
+                            <h4>Kevin Zamora</h4>
+                            <p>Barbero profesional - Chontales</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <section id="categorias">
+        <div class="container">
+            <div class="urgencia-banner">
+                🔥 <strong>Esta semana:</strong> Envío gratis a toda Juigalpa en pedidos mayores a C$1000
+            </div>
+            
+            <h2><i class="fas fa-cut"></i> Nuestros productos para barberías</h2>
+            <div class="categorias-grid">
+                
+                <div class="categoria-card">
+                    <div class="categoria-icono">✂️</div>
+                    <div class="categoria-titulo">MÁQUINAS</div>
+                    <div class="categoria-ejemplos">Wahl, Andis, Oster | Inalámbricas y a cable</div>
+                    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20ver%20las%20M%C3%81QUINAS%20disponibles%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20fotos%20reales%20y%20precio%20final" 
+                       class="btn-categoria" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ver máquinas
+                    </a>
+                </div>
+
+                <div class="categoria-card">
+                    <div class="categoria-icono">🔪</div>
+                    <div class="categoria-titulo">CUCHILLAS</div>
+                    <div class="categoria-ejemplos">Cerámicas, titanio, repuestos</div>
+                    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20ver%20las%20CUCHILLAS%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20fotos%20reales%20y%20precio%20final" 
+                       class="btn-categoria" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ver cuchillas
+                    </a>
+                </div>
+
+                <div class="categoria-card">
+                    <div class="categoria-icono">🔧</div>
+                    <div class="categoria-titulo">REPUESTOS</div>
+                    <div class="categoria-ejemplos">Fuentes, cargadores, resortes, cables</div>
+                    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20ver%20los%20REPUESTOS%20para%20mis%20m%C3%A1quinas.%20Por%20favor%20enviame%20fotos%20reales%20y%20precio%20final" 
+                       class="btn-categoria" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ver repuestos
+                    </a>
+                </div>
+
+                <div class="categoria-card">
+                    <div class="categoria-icono">🧴</div>
+                    <div class="categoria-titulo">CERAS</div>
+                    <div class="categoria-ejemplos">Cera dura, suave, para bigote</div>
+                    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20ver%20las%20CERAS%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20fotos%20reales%20y%20precio%20final" 
+                       class="btn-categoria" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ver ceras
+                    </a>
+                </div>
+
+                <div class="categoria-card">
+                    <div class="categoria-icono">🧢</div>
+                    <div class="categoria-titulo">ACCESORIOS</div>
+                    <div class="categoria-ejemplos">Peines, capas, cepillos, guantes</div>
+                    <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20ver%20los%20ACCESORIOS%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20fotos%20reales%20y%20precio%20final" 
+                       class="btn-categoria" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Ver accesorios
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ (preguntas frecuentes para barberías) -->
+    <section>
+        <div class="container">
+            <h2><i class="fas fa-question-circle"></i> Preguntas frecuentes</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>¿Hacen envíos a todo Chontales?</h4>
+                    <p>Sí. Entregamos en Juigalpa, Santo Tomás, Acoyapa, y todo Chontales. Coordinamos por WhatsApp.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Dan factura para mi barbería?</h4>
+                    <p>Sí. Todos los pedidos incluyen factura legal para tu contabilidad. Solo indícalo al pedir.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Tienen productos originales?</h4>
+                    <p>100% originales. Trabajamos con distribuidores autorizados de Wahl, Andis y Oster.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Puedo comprar al por mayor?</h4>
+                    <p>Sí. Ofrecemos precios especiales para barberías que compran volumen. Contáctanos.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Qué hago si el producto no es como la foto?</h4>
+                    <p>Garantía de devolución. Si no es igual a la foto real, te devolvemos tu dinero.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Cómo hago un pedido?</h4>
+                    <p>Haz clic en cualquier botón "Ver [categoría]", te abrirá WhatsApp con mensaje pre-cargado. Te respondemos en minutos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section>
+        <div class="container" style="text-align: center;">
+            <h2>¿Listo para proveer tu barbería con confianza?</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Más de 50 barberías en Chontales ya nos eligieron. Fotos reales. Precio final. Productos originales.
+            </p>
+            <a href="https://wa.me/50558486989?text=Hola%20Legends%20Store%2C%20quiero%20comprar%20herramientas%20para%20mi%20barber%C3%ADa.%20Por%20favor%20enviame%20el%20cat%C3%A1logo%20completo%20con%20fotos%20reales%20y%20precios%20finales" 
+               class="btn btn-whatsapp" 
+               target="_blank">
+                <i class="fab fa-whatsapp"></i> Pedir por WhatsApp ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>Legends Store</strong> - Tu proveedor de confianza en Juigalpa, Chontales</p>
+            <p style="margin-top: 10px;">
+                <i class="fas fa-map-marker-alt"></i> Juigalpa, Chontales, Nicaragua
+            </p>
+            <p style="margin-top: 10px;">
+                <i class="fab fa-whatsapp"></i> WhatsApp: 58486989
+            </p>
+            <p style="margin-top: 15px; font-size: 0.8rem;">
+                <i class="fas fa-shield-alt"></i> Garantía: si no es igual a la foto, te devolvemos la plata
+            </p>
+            <p style="margin-top: 20px; font-size: 0.7rem; color: #666;">
+                © 2026 Legends Store - Todos los derechos reservados
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
